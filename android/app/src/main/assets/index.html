@@ -697,9 +697,10 @@ function toggleTema(){ tema = tema==='dark'?'light':'dark'; store.set('tema',tem
 
 let vista=null, admOK=false;
 function pintaTabs(){
-  $('tabs').innerHTML = APP.vistas.map(v=>`<button class="${vista===v[0]?'on':''}" onclick="setVista('${v[0]}')">${v[1]}</button>`).join('');
+  $('tabs').innerHTML = APP.vistas.filter(v=>v[0]!=='adm').map(v=>`<button class="${vista===v[0]?'on':''}" onclick="setVista('${v[0]}')">${v[1]}</button>`).join('');
 }
 function setVista(k){
+  if(k==='adm') return; /* v9: la app de Play no tiene modo administrador */
   if(k==='adm' && !admOK){ const p=prompt('PIN de administrador:'); if(p===null) return;
     if(p!==String(CFG.pin)){ alert('PIN incorrecto.'); return; } admOK=true; }
   vista=k; pintaTabs();
