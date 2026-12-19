@@ -291,6 +291,115 @@ html[data-theme="light"] .rnota b{color:var(--navy2)}
   details.doc .in{display:block!important}
   .card{break-inside:avoid;page-break-inside:avoid}
 }
+.aplbox{margin:8px 0 0;font-size:13px;color:var(--mut)}
+.aplbox label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.aplbox input{width:20px;height:20px;accent-color:var(--hivis)}
+
+/* ==================================================================
+   CAPA DE ACABADO · se añade al final a propósito.
+   No sustituye ninguna regla anterior: solo afina lo que ya había.
+   Si algo no convence, se borra este bloque entero y la app vuelve
+   exactamente a como estaba. No toca ni una línea de lógica.
+   ================================================================== */
+
+/* --- 1. Movimiento. Antes no había ninguno --- */
+.bar i{transition:width .7s cubic-bezier(.2,.75,.25,1)}
+.ring .fgc{transition:stroke-dashoffset 1s cubic-bezier(.2,.75,.25,1)}
+.tabs button,.btn,.qc,.plan,.med,.vid,.themebtn,.prox,.tap{
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease,
+             box-shadow .18s ease,transform .12s ease}
+.btn:active,.qc:active,.plan:active,.vid:active,.prox:active,.tap:active,.themebtn:active{transform:scale(.975)}
+input,select,textarea{transition:border-color .16s ease,box-shadow .16s ease}
+details.ck summary,details.tec summary,details.datos>summary,.sem>summary{transition:color .16s ease}
+
+/* --- 2. Profundidad: bordes más finos, sombra más creíble --- */
+.card,.pr,.qc,.med,.plan,.hero{box-shadow:0 1px 2px #0000002e,0 10px 26px -14px #00000090}
+.pr{border-radius:14px}
+.card{border-radius:16px}
+.pr:focus-within{border-color:var(--acc);box-shadow:0 0 0 2px #f0c04a33,0 10px 26px -14px #00000090}
+
+/* --- 3. Los números no bailan al cambiar --- */
+.chip b,.clock,.kpi b,.rnota b,.ring .lbl b,td.n,.qp,.pt2{font-variant-numeric:tabular-nums}
+
+/* --- 4. Entrada de las tarjetas: aparecen, no dan un salto --- */
+@keyframes entraCard{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+main>.card,main>.hero,main>.pruebas>.pr{animation:entraCard .34s cubic-bezier(.2,.75,.25,1) both}
+main>.pruebas>.pr:nth-child(2){animation-delay:.04s}
+main>.pruebas>.pr:nth-child(3){animation-delay:.08s}
+main>.pruebas>.pr:nth-child(4){animation-delay:.12s}
+
+/* --- 5. Barra de puntos: un brillo que indica que es un valor vivo --- */
+.bar{overflow:hidden}
+.bar i{position:relative}
+
+/* --- 6. Respiración: la app iba muy apretada --- */
+.card{margin-bottom:14px}
+.pr .body{padding-top:2px}
+.hint{line-height:1.5}
+
+/* --- 7. Foco visible de verdad, para teclado y lectores --- */
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+
+/* --- 8. Quien tenga el móvil con animaciones reducidas, no ve ninguna --- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+
+/* --- Inicio · perfil por cualidades --------------------------------- */
+.cuals{display:flex;flex-direction:column;gap:14px}
+.cual .ct{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.cual .cn{font-weight:700;font-size:14.5px;letter-spacing:.01em}
+.cual .cp{margin-left:auto;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--acc2)}
+.cual .cp i{font-style:normal;font-size:11px;font-weight:600;color:var(--dim);margin-left:3px}
+.cual .cp.no{color:var(--bad)}
+.cual .cbar{position:relative;height:12px;border-radius:7px;background:var(--bg2);overflow:hidden;
+  border:1px solid var(--line)}
+.cual .cbar i{display:block;height:100%;border-radius:7px;
+  background:linear-gradient(90deg,var(--acc) 0%,var(--acc2) 100%);
+  transition:width .8s cubic-bezier(.2,.75,.25,1)}
+.cual .cbar i.no{background:linear-gradient(90deg,#b9453a 0%,var(--bad) 100%)}
+.cual .cbar .cmin{position:absolute;top:-1px;bottom:-1px;width:2px;background:var(--txt);opacity:.55;z-index:2}
+.cual .cs{margin-top:5px;font-size:11.5px;color:var(--dim);letter-spacing:.02em}
+.perfilcifra{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);
+  font-size:11px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.perfilcifra b{font-size:20px;letter-spacing:.04em;color:var(--txt);margin-left:6px;font-variant-numeric:tabular-nums}
+.perfilcifra span{display:block;text-transform:none;letter-spacing:0;font-size:12px;margin-top:4px}
+.avisoFallo{background:#e05a4d1f;border:1px solid #e05a4d55;border-radius:11px;padding:11px 13px;
+  margin-bottom:14px;font-size:13px;line-height:1.5}
+.avisoFallo b{display:block;color:var(--bad);margin-bottom:2px}
+
+/* --- Mi test · la raya del minimo en cada barra ---------------------- */
+.bar{position:relative}
+.bar .bmin{position:absolute;top:-1px;bottom:-1px;width:2px;background:var(--txt);opacity:.5;z-index:2;border-radius:1px}
+.pr .chip span{letter-spacing:.06em}
+
+/* --- Progreso · grafica de evolucion y mejores marcas ---------------- */
+.spark{height:auto;display:block;margin-top:12px}
+.spark .area{stroke:none}
+.spark .ln{fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.spark .pt{fill:var(--acc);stroke:var(--card);stroke-width:1.4}
+.spark .pt.no{fill:var(--bad)}
+.spark .pt.ult{stroke-width:2}
+.spark .gr{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
+.spark .eje{stroke:var(--line);stroke-width:1}
+.spark .vlbl{fill:var(--txt);font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+.spark .fe{fill:var(--dim);font-size:9.5px}
+.delta{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;margin-left:3px;
+  font-style:normal;vertical-align:middle}
+.delta.sube{color:var(--ok)} .delta.baja{color:var(--bad)} .delta.igual{color:var(--dim)}
+.mm{display:grid;gap:9px;margin-top:10px}
+.mm .f{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.mm .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.mm .t b{font-size:13.5px;line-height:1.25}
+.mm .t .v{font-size:15px;font-weight:800;color:var(--acc2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mm .cbar{position:relative;height:9px;border-radius:6px;background:var(--card2);overflow:hidden;
+  border:1px solid var(--line);margin-top:8px}
+.mm .cbar i{display:block;height:100%;border-radius:6px;
+  background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .8s cubic-bezier(.2,.75,.25,1)}
+.mm .cbar i.no{background:linear-gradient(90deg,#b9453a,var(--bad))}
+.mm .cbar .cmin{position:absolute;top:-1px;bottom:-1px;width:2px;background:var(--txt);opacity:.55;z-index:2}
+.mm .s{margin-top:6px;font-size:11.5px;color:var(--dim);letter-spacing:.02em}
 </style>
 </head>
 <body>
@@ -586,8 +695,13 @@ function clavesDe(p){
   return ks; }
 const claveTxt = (p,k) => p.unidad==='segundos' ? k.toFixed(1) : String(k);
 const tablaDe = (p,sexo,tramo) => p.sinSexo ? p.tabla[tramo] : (p.tabla[sexo]||{})[tramo];
+function esAPL(id){ try{ return !!(yo && yo.apl && yo.apl[id]); }catch(e){ return false; } }
 function aplicable(p, edad, sexo){
   if(!p.activa) return false;
+  /* APL: el medico marca en la ficha que pruebas puede hacer. Las que no,
+     no se realizan y no cuentan: ni para la media ni para el apto.
+     Se trata igual que una prueba fuera de tramo de edad. */
+  if(esAPL(p.id)) return false;
   if(p.edadMaxima!==null && p.edadMaxima!==undefined && (+edad||0) > p.edadMaxima) return false;
   return !!tablaDe(p, sexo, tramoDe(edad)); }
 function normaliza(p, marca){
@@ -627,6 +741,8 @@ function evaluar(reg){
   const pts={};
   for(const p of CFG.pruebas) pts[p.id] = aplicable(p,edad,sexo) ? puntos(p, reg.marcas[p.id], sexo, edad) : null;
   const completo = usadas.length>0 && usadas.every(p=>pts[p.id]!==null);
+  /* IT 03/25: quien no puede realizar ninguna prueba se clasifica NO APTO. */
+  const sinPruebas = usadas.length===0;
   let nota=null, perfil=null, etiquetas=[], apto=null, fallos=[];
   if(completo){
     for(const c of CFG.cualidades){
@@ -640,7 +756,8 @@ function evaluar(reg){
     fallos = usadas.filter(p=>pts[p.id]<CFG.minPuntos);
     apto = fallos.length===0;
   }
-  return {pts,nota,perfil,etiquetas,apto,completo,usadas,fallos}; }
+  if(sinPruebas) apto=false;
+  return {pts,nota,perfil,etiquetas,apto,completo,usadas,fallos,sinPruebas}; }
 
 /* ---------------- formato ---------------- */
 function fmtT(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
@@ -699,12 +816,35 @@ let vista=null, admOK=false;
 function pintaTabs(){
   $('tabs').innerHTML = APP.vistas.map(v=>`<button class="${vista===v[0]?'on':''}" onclick="setVista('${v[0]}')">${v[1]}</button>`).join('');
 }
+
+/* ------------------------------------------------------------------
+   Movimiento de los valores. Un solo sitio, despues de pintar.
+   Lee lo que ya hay en pantalla, lo pone a cero y lo deja volver a su
+   sitio en el siguiente fotograma: asi las barras crecen y el anillo
+   se dibuja, sin tocar ninguna plantilla ni ningun calculo.
+   Si el movil tiene las animaciones reducidas, no hace nada.
+------------------------------------------------------------------ */
+function animaValores(){
+  try{
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const barras=[...document.querySelectorAll('.bar i, .cbar i')].map(e=>{
+      const w=e.style.width; e.style.width='0%'; return [e,w]; });
+    const anillos=[...document.querySelectorAll('.ring .fgc')].map(e=>{
+      const o=e.getAttribute('stroke-dashoffset'); const t=e.getAttribute('stroke-dasharray');
+      if(o===null) return null; e.setAttribute('stroke-dashoffset', t||o); return [e,o]; }).filter(Boolean);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      for(const [e,w] of barras) e.style.width=w;
+      for(const [e,o] of anillos) e.setAttribute('stroke-dashoffset',o);
+    }));
+  }catch(e){}
+}
 function setVista(k){
   if(k==='adm' && !admOK){ const p=prompt('PIN de administrador:'); if(p===null) return;
     if(p!==String(CFG.pin)){ alert('PIN incorrecto.'); return; } admOK=true; }
   vista=k; pintaTabs();
   const v=APP.vistas.find(x=>x[0]===k); if(!v) return;
   window[v[2]]();
+  animaValores();
   window.scrollTo(0,0);
 }
 function pintaCabecera(){
@@ -1263,6 +1403,7 @@ function restaurarTodo(){
    ================================================================== */
 let yo = store.get('yo', {nom:'', sexo:'M', edad:30, marcas:{}});
 yo.marcas = yo.marcas||{};
+yo.apl = yo.apl||{};
 let hist = store.get('hist', []);
 let obj  = store.get('obj', {nota:6, modo:'nota'});
 let planCfg = store.get('planCfg', {planId:'auto', nivel:'auto', dias:0, inicio:'', hechas:{}});
@@ -1355,19 +1496,23 @@ function vistaTest(){
   resTest();
 }
 function tarjeta(p,r){
-  const na=!aplicable(p,yo.edad,yo.sexo), pt=r.pts[p.id];
-  const razon = !p.activa?'Prueba desactivada'
+  const na=!aplicable(p,yo.edad,yo.sexo), pt=r.pts[p.id], apl=esAPL(p.id);
+  const razon = apl?'Marcada como APL: no la realizas, no cuenta para la nota'
+    :!p.activa?'Prueba desactivada'
     :(p.edadMaxima!==null && yo.edad>p.edadMaxima)?`No procede: cumples ${yo.edad} este año`
     :'Sin baremo para tu tramo';
+  const casillaAPL = (p.edadMaxima!==null && yo.edad>p.edadMaxima) ? '' :
+    `<div class="aplbox"><label><input type="checkbox" ${apl?'checked':''}
+      onchange="marcarAPL('${p.id}')"> No realizo esta prueba (APL)</label></div>`;
   return `<div class="pr">
     <div class="head">
       <div class="ico">${ICONOS[p.icono]||ICONOS.carrera}</div>
       <div style="min-width:0"><div class="nm">${esc(p.nombre)}</div>
         <div class="cual">${nombreCualidad(p.cualidad)}${cuentaCualidad(p.cualidad)>1?' · media de '+cuentaCualidad(p.cualidad):''}</div></div>
-      <div class="chip">${na?'<span>NO PROCEDE</span>':`<b class="${pt!==null&&pt<CFG.minPuntos?'no':''}">${pt===null?'—':pt}</b><span>PUNTOS</span>`}</div>
+      <div class="chip">${apl?'<span>APL</span>':na?'<span>NO PROCEDE</span>':`<b class="${pt!==null&&pt<CFG.minPuntos?'no':''}">${pt===null?'—':pt}</b><span>${pt===null?'PUNTOS':'PUNTOS · NIVEL '+nivel(pt)}</span>`}</div>
     </div>
-    <div class="bar"><i class="${pt!==null&&pt<CFG.minPuntos?'no':''}" style="width:${na||pt===null?0:Math.min(100,pt)}%"></i></div>
-    ${na?`<div class="na">${razon}.</div>`:`
+    <div class="bar">${na?'':`<span class="bmin" style="left:${CFG.minPuntos}%"></span>`}<i class="${pt!==null&&pt<CFG.minPuntos?'no':''}" style="width:${na||pt===null?0:Math.min(100,pt)}%"></i></div>
+    ${na?`<div class="na">${razon}.</div>${apl?casillaAPL:''}`:`
     <div class="body">
       <div class="row">
         <div><label>${marcaLbl(p)}</label><input id="m_${p.id}" inputmode="${p.unidad==='segundos'?'decimal':(p.unidad==='reps'?'numeric':'text')}"
@@ -1386,8 +1531,15 @@ function tarjeta(p,r){
         ${p.unidad==='reps'?`<button class="tap" onclick="ckTap('${p.id}')">REPETICIÓN · <span id="tp_${p.id}">${ck(p.id).taps}</span></button>`:''}
         <div class="hint">${esc(p.ayuda||'')}${p.intentos>1?` Dos intentos: se queda la mejor marca.`:' Un solo intento.'}</div>
       </details>
+      ${casillaAPL}
     </div>`}</div>`;
 }
+function marcarAPL(pid){
+  /* Lo marca el medico en la ficha medica. Aqui solo se refleja.
+     Al quedar fuera, esa prueba no suma a la media ni exige los 20 puntos. */
+  yo.apl = yo.apl||{};
+  if(yo.apl[pid]) delete yo.apl[pid]; else { yo.apl[pid]=true; delete yo.marcas[pid]; }
+  guardaYo(); vistaTest(); }
 function refresca(pid){
   const p=pr(pid), r=evaluar(yo);
   const aj=$('aj_'+pid); if(aj) aj.value=ajuste(p,yo.marcas[pid]);
@@ -2067,18 +2219,23 @@ function vistaHist(){
     ${notas.length? `<div class="kpi">
       <div><b>${hist.length}</b><span>registros</span></div>
       <div><b>${notaTxt(Math.max(...notas.map(h=>h.nota)))}</b><span>mejor nota</span></div>
-      <div><b>${notaTxt(notas[notas.length-1].nota)}</b><span>última</span></div>
+      <div><b>${notaTxt(notas[notas.length-1].nota)}${deltaNota(notas)}</b><span>última</span></div>
       <div><b>${hist.filter(h=>h.apto).length}</b><span>aptos</span></div>
     </div>${sparkline(notas)}`
     : '<div class="empty">Todavía no has guardado ningún registro.<br>Completa tus marcas en «Mi test» y pulsa «Guardar en mi historial».</div>'}
   </div>
   ${Object.keys(mejores).length?`<div class="card"><h2><span class="num">2</span>Tus mejores marcas</h2>
-    <div class="scroll"><table><thead><tr><th>Prueba</th><th>Mejor marca</th><th>Puntos hoy</th><th>Nivel</th></tr></thead><tbody>
+    <div class="mm">
     ${usadas.filter(p=>mejores[p.id]!==undefined).map(p=>{
       const pt=aplicable(p,yo.edad,yo.sexo)?puntos(p,mejores[p.id],yo.sexo,yo.edad):null;
-      return `<tr><td>${esc(p.nombre)}</td><td class="n"><b>${esc(marcaTxt(p,mejores[p.id]))}</b></td>
-        <td class="n">${pt===null?'—':pt}</td><td class="n">${pt===null?'—':nivel(pt)}</td></tr>`;}).join('')}
-    </tbody></table></div>
+      const bajo = pt!==null && pt<CFG.minPuntos;
+      return `<div class="f">
+        <div class="t"><b>${esc(p.nombre)}</b><span class="v">${esc(marcaTxt(p,mejores[p.id]))}</span></div>
+        <div class="cbar">${pt===null?'':`<span class="cmin" style="left:${CFG.minPuntos}%"></span>`}<i class="${bajo?'no':''}" style="width:${pt===null?0:Math.min(100,pt)}%"></i></div>
+        <div class="s">${pt===null?'Esta prueba no puntúa con tu edad o sexo actuales.'
+          :`${pt} puntos · nivel ${nivel(pt)}${bajo?' · por debajo del mínimo ('+CFG.minPuntos+')':''}`}</div>
+      </div>`;}).join('')}
+    </div>
     <div class="hint">Los puntos se recalculan con tu edad y sexo actuales.</div></div>`:''}
   <div class="card"><h2><span class="num">★</span>Logros</h2>${tiraMedallas()}</div>
   ${hist.length?`<div class="card"><h2><span class="num">3</span>Historial</h2>
@@ -2096,18 +2253,42 @@ function vistaHist(){
       <button class="btn d" onclick="borraTodoHist()">Borrar historial</button></div>
   </div>`:''}`;
 }
+/* La diferencia respecto al registro anterior, junto a la ultima nota.
+   Solo lectura: no cambia ningun calculo. */
+function deltaNota(notas){
+  if(notas.length<2) return '';
+  const d = notas[notas.length-1].nota - notas[notas.length-2].nota;
+  if(Math.abs(d)<0.0005) return '<i class="delta igual">=</i>';
+  const t = Math.abs(d).toFixed(2).replace('.',',');
+  return d>0 ? `<i class="delta sube">▲${t}</i>` : `<i class="delta baja">▼${t}</i>`;
+}
 function sparkline(notas){
   if(notas.length<2) return '<div class="hint">Guarda al menos dos registros para ver la gráfica de evolución.</div>';
-  const W=600,H=120,P=22;
-  const xs=(i)=>P+i*(W-2*P)/(notas.length-1);
-  const ys=(v)=>H-P-(v/10)*(H-2*P);
-  const pts=notas.map((h,i)=>[xs(i),ys(h.nota)]);
-  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
-    ${[0,5,10].map(v=>`<line class="gr" x1="${P}" y1="${ys(v)}" x2="${W-P}" y2="${ys(v)}"/>
-      <text x="2" y="${ys(v)+3}">${v}</text>`).join('')}
-    <polyline class="ln" points="${pts.map(p=>p.join(',')).join(' ')}"/>
-    ${pts.map(p=>`<circle class="pt" cx="${p[0]}" cy="${p[1]}" r="3.5"/>`).join('')}
-  </svg><div class="hint">Evolución de la nota: de ${fechaCorta(notas[0].fecha)} a ${fechaCorta(notas[notas.length-1].fecha)}.</div>`;
+  const W=600,H=168,PL=28,PR=16,PT=20,PB=28, n=notas.length;
+  const xs=(i)=>PL+i*(W-PL-PR)/(n-1);
+  const ys=(v)=>H-PB-(Math.max(0,Math.min(10,v))/10)*(H-PT-PB);
+  const pts=notas.map((h,i)=>[xs(i).toFixed(1),ys(h.nota).toFixed(1)]);
+  /* Con muchos registros los puntos tapan la linea: se quitan. */
+  const r = n>45 ? 0 : n>18 ? 2.2 : 3.6;
+  const ult=notas[n-1], ux=+pts[n-1][0], uy=+pts[n-1][1];
+  const fechas = n<=2 ? [0,n-1] : [0, Math.floor((n-1)/2), n-1];
+  const linea = pts.map(p=>p.join(',')).join(' ');
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" role="img"
+      aria-label="Evolución de la nota, de ${fechaCorta(notas[0].fecha)} a ${fechaCorta(ult.fecha)}">
+    <defs><linearGradient id="gSpark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--acc)" stop-opacity=".30"/>
+      <stop offset="100%" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>
+    ${[0,5,10].map(v=>`<line class="gr" x1="${PL}" y1="${ys(v)}" x2="${W-PR}" y2="${ys(v)}"/>
+      <text class="fe" x="6" y="${ys(v)+3.5}">${v}</text>`).join('')}
+    <line class="eje" x1="${PL}" y1="${H-PB}" x2="${W-PR}" y2="${H-PB}"/>
+    <polygon class="area" fill="url(#gSpark)" points="${linea} ${xs(n-1).toFixed(1)},${H-PB} ${xs(0).toFixed(1)},${H-PB}"/>
+    <polyline class="ln" points="${linea}"/>
+    ${r?notas.map((h,i)=>`<circle class="pt${h.apto?'':' no'}" cx="${pts[i][0]}" cy="${pts[i][1]}" r="${r}"/>`).join(''):''}
+    <circle class="pt ult${ult.apto?'':' no'}" cx="${ux}" cy="${uy}" r="${Math.max(r,4.6)}"/>
+    <text class="vlbl" x="${Math.min(W-PR-14,Math.max(PL+14,ux))}" y="${Math.max(PT-6,uy-12)}" text-anchor="middle">${notaTxt(ult.nota)}</text>
+    ${fechas.map(i=>`<text class="fe" x="${xs(i).toFixed(1)}" y="${H-9}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}">${fechaCorta(notas[i].fecha)}</text>`).join('')}
+  </svg>
+  <div class="hint">Cada punto es un registro guardado. En rojo, los intentos en los que no se llegó al mínimo en alguna prueba.</div>`;
 }
 function borraHist(i){ if(!confirm('¿Eliminar este registro?')) return; hist.splice(i,1); store.set('hist',hist); vistaHist(); }
 function borraTodoHist(){ if(!confirm('¿Borrar todo el historial?')) return; hist=[]; store.set('hist',hist); vistaHist(); }
@@ -2389,6 +2570,32 @@ function diagnostico(r){
     b:falta>0?'Ver mi objetivo':'Cambiar mi objetivo', v:'obj'};
 }
 
+
+/* Puntos medios de cada cualidad, con las pruebas que de verdad cuentan.
+   No recalcula nada: reutiliza lo que ya devolvio evaluar(). */
+function puntosCualidad(r){
+  const out=[];
+  for(const c of CFG.cualidades){
+    const ps=r.usadas.filter(p=>p.cualidad===c.id).map(p=>r.pts[p.id]).filter(v=>v!==null&&v!==undefined);
+    if(!ps.length) continue;
+    out.push({id:c.id, nombre:c.nombre, pts:ps.reduce((a,b)=>a+b,0)/ps.length,
+              n:ps.length, pruebas:r.usadas.filter(p=>p.cualidad===c.id)});
+  }
+  return out;
+}
+function barrasCualidad(r){
+  const cs=puntosCualidad(r); if(!cs.length) return '';
+  const minPct=CFG.minPuntos;
+  return '<div class="cuals">'+cs.map(c=>{
+    const pt=Math.round(c.pts), bajo=pt<CFG.minPuntos;
+    return `<div class="cual">
+      <div class="ct"><span class="cn">${esc(c.nombre)}</span>
+        <span class="cp ${bajo?'no':''}">${pt}<i>pts</i></span></div>
+      <div class="cbar"><span class="cmin" style="left:${minPct}%"></span>
+        <i class="${bajo?'no':''}" style="width:${Math.min(100,pt)}%"></i></div>
+      <div class="cs">${c.pruebas.map(p=>esc(p.corto)+' '+(r.pts[p.id]===null?'—':r.pts[p.id])).join(' · ')}</div>
+    </div>`;}).join('')+'</div>';
+}
 function vistaInicio(){
   const r=evaluar(yo), med=medallas(), logrados=med.filter(m=>m.ok).length;
   const foto=(CFG.portada||'').trim(), dg=diagnostico(r);
@@ -2412,9 +2619,13 @@ function vistaInicio(){
   </div>
 
   ${r.completo?`<div class="card"><h2><span class="num">1</span>Tu perfil físico</h2>
-    <div class="perfil">${r.perfil.map((n,i)=>`<div><b>${n}</b><span>${esc(et[i]||'')}</span></div>`).join('')}</div>
-    <div class="hint">Cada cifra es la decena de puntos de esa cualidad. El mínimo para ser apto es
-      ${CFG.cualidades.map(()=>Math.floor(CFG.minPuntos/CFG.escala)).join('.')}.</div>
+    ${r.apto===false&&r.fallos.length?`<div class="avisoFallo">
+      <b>Por debajo de ${CFG.minPuntos} puntos en ${r.fallos.length===1?'una prueba':r.fallos.length+' pruebas'}.</b>
+      ${r.fallos.map(p=>esc(p.nombre)+' ('+r.pts[p.id]+')').join(', ')}. Con eso el resultado es NO APTO.
+    </div>`:''}
+    ${barrasCualidad(r)}
+    <div class="perfilcifra">PERFIL <b>${r.perfil.join('.')}</b>
+      <span>cada cifra es la decena de puntos · el mínimo es ${CFG.cualidades.map(()=>Math.floor(CFG.minPuntos/CFG.escala)).join('.')}</span></div>
   </div>`:''}
 
   <div class="card"><h2><span class="num">${r.completo?'2':'1'}</span>${esc(dg.t)}</h2>
